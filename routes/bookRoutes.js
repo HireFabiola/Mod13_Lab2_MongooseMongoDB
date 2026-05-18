@@ -8,12 +8,22 @@ const router = express.Router();
 // CRUD Routes for Books
 //////////////////////////
 // CREATE - POST /
+// Allow posting a single book or an array of books
 router.post("/", async (req, res) => {
   try {
-    const newBooks = await Book.insertMany(req.body);
-    res.status(201).json(newBook);
+    let newBooks;
+
+    if (Array.isArray(req.body)) {
+      newBooks = await Book.insertMany(req.body);
+    } else {
+      newBooks = await Book.create(req.body);
+    }
+console.log(newBooks);
+    res.status(201).json(newBooks);
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    res.status(500).json({
+      error: "Failed to post book(s)"
+    });
   }
 });
 
@@ -23,7 +33,9 @@ router.get("/", async (req, res) => {
     const books = await Book.find();
     res.status(200).json(books);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({
+      error: "Failed to retrieve books"
+    });
   }
 });
 
@@ -33,12 +45,20 @@ router.get("/:id", async (req, res) => {
     const book = await Book.findById(req.params.id);
 
     if (!book) {
-      return res.status(404).json({ error: "Book not found" });
+      return res.status(404).json({
+        error: "Book not found"
+      });
     }
-
     res.status(200).json(book);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        error: "Invalid book ID format"
+      });
+    }
+    res.status(500).json({
+      error: "Something went wrong"
+    });
   }
 });
 
@@ -57,7 +77,7 @@ router.put("/:id", async (req, res) => {
 
     res.status(200).json(updatedBook);
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    res.status(400).json({ error: "Failed to update book" });
   }
 });
 
@@ -75,7 +95,9 @@ router.delete("/:id", async (req, res) => {
       deletedBook,
     });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({
+      error: "Failed to retrieve book for deletion"
+    });
   }
 });
 
