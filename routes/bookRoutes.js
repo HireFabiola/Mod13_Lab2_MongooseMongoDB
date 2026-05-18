@@ -6,10 +6,11 @@ const Book = require("../models/Book");
 const router = express.Router();
 
 // CRUD Routes for Books
+//////////////////////////
 // CREATE - POST /
 router.post("/", async (req, res) => {
   try {
-    const newBook = await Book.create(req.body);
+    const newBooks = await Book.insertMany(req.body);
     res.status(201).json(newBook);
   } catch (error) {
     res.status(400).json({ error: error.message });

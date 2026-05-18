@@ -13,18 +13,25 @@ const PORT = process.env.PORT || 3000;
 
 // Log the MongoDB URI to verify it's being loaded correctly
 console.log("MONGO_URI:", process.env.MONGO_URI);
+
 // Middleware
 app.use(express.json());
+
+// Import and use book routes
+const bookRoutes = require("./routes/bookRoutes");
+
+// Use book routes with /books prefix
+app.use("/books", bookRoutes);
 
 // Connect Database
 connectDB();
 
 // Test Route
 app.get("/", (req, res) => {
-  res.send("Digital Bookshelf API is running");
+    res.send("Digital Bookshelf API is running");
 });
 
 // Start Server
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
