@@ -1,13 +1,18 @@
 // Load environment variables from .env file
 require("dotenv").config();
+
 // Import express and database connection function
 const express = require("express");
 const connectDB = require("./db/connection");
+
 // Create express app
 const app = express();
+
 // Set port from environment variable or default to 3000
 const PORT = process.env.PORT || 3000;
 
+// Log the MongoDB URI to verify it's being loaded correctly
+console.log("MONGO_URI:", process.env.MONGO_URI);
 // Middleware
 app.use(express.json());
 
