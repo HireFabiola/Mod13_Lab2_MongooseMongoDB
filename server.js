@@ -1,0 +1,25 @@
+// Load environment variables from .env file
+require("dotenv").config();
+// Import express and database connection function
+const express = require("express");
+const connectDB = require("./db/connection");
+// Create express app
+const app = express();
+// Set port from environment variable or default to 3000
+const PORT = process.env.PORT || 3000;
+
+// Middleware
+app.use(express.json());
+
+// Connect Database
+connectDB();
+
+// Test Route
+app.get("/", (req, res) => {
+  res.send("Digital Bookshelf API is running");
+});
+
+// Start Server
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
