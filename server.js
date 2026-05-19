@@ -19,6 +19,8 @@ app.use(express.json());
 
 // Import and use book routes
 const bookRoutes = require("./routes/bookRoutes");
+// Use book routes with /api/books prefix
+app.use("/api/books", bookRoutes);
 
 // Use book routes with /books prefix
 app.use("/books", bookRoutes);
